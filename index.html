@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Maquettes interactives des 9 outils Blockchain Dev Toolkit — MODE 83 · Draguignan. Chaque outil téléchargeable en format WebP haute définition.">
+<meta name="author" content="Jean-Claude Lugo — MODE 83">
+<meta name="robots" content="index, follow">
+
+
+<!-- Bootstrap 5.3.0 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- html2canvas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<link rel="icon" type="iimage/x-icon" href="images/favicon.png">
+
+<title>Maquettes Outils ⛓ Blockchain Dev Toolkit · MODE 83</title>
+
+<style>
+/* ══════════════════════════════════════════
+   ROOT & THEME
+══════════════════════════════════════════ */
+:root {
+  --bg:      #020810;
+  --bg-card: #060e1e;
+  --bg-inner:#0a1628;
+  --bg-field:#0d1f38;
+  --cyan:    #00f5ff;
+  --cyan-dim:rgba(0,245,255,0.15);
+  --green:   #00ff88;
+  --gold:    #ffd700;
+  --pink:    #ff2d78;
+  --purple:  #b84aff;
+  --orange:  #ff8c00;
+  --white:   #e8f4f8;
+  --dim:     rgba(232,244,248,0.3);
+  --dimmer:  rgba(232,244,248,0.12);
+  --border:  rgba(0,245,255,0.18);
+  --border-gold: rgba(255,215,0,0.25);
+  --ff-head: 'Exo 2', sans-serif;
+  --ff-mono: 'Share Tech Mono', monospace;
+  --ff-ui:   'Rajdhani', sans-serif;
+  --glow-c:  0 0 12px rgba(0,245,255,0.5);
+  --glow-g:  0 0 12px rgba(255,215,0,0.4);
+  --glow-p:  0 0 12px rgba(255,45,120,0.4);
+  --glow-gr: 0 0 12px rgba(0,255,136,0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--ff-head);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══════════════════════════════════════════
+   GLOBAL SCANLINES + GRID
+══════════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,245,255,0.015) 0px, rgba(0,245,255,0.015) 1px, transparent 1px, transparent 3px);
+  pointer-events: none; z-index: 9999;
+}
+
+/* ══════════════════════════════════════════
+   HEADER
+══════════════════════════════════════════ */
+.site-header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 2rem;
+  position: relative; overflow: hidden;
+}
+
+.site-header::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--gold), var(--cyan), transparent);
+}
+
+.header-logo {
+  font-family: var(--ff-head);
+  font-size: 1rem; font-weight: 900;
+  color: var(--cyan);
+  text-shadow: var(--glow-c);
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.header-sub {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  letter-spacing: 3px;
+  color: var(--white);
+  display: block; margin-top: 2px;
+  font-weight: bold;
+}
+
+.header-badge {
+  background: rgba(255,215,0,0.08);
+  border: 1px solid var(--border-gold);
+  color: var(--gold);
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  padding: 4px 12px; border-radius: 100px;
+}
+
+/* ══════════════════════════════════════════
+   HERO BANNER
+══════════════════════════════════════════ */
+.hero-banner {
+  background: var(--bg-card);
+  padding: 4rem 2rem 3.5rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+
+.hero-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0,245,255,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(255,215,0,0.05) 0%, transparent 60%),
+    linear-gradient(rgba(0,245,255,0.025) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgba(0,245,255,0.025) 1px, transparent 1px) 0 0 / 60px 60px;
+}
+
+.hero-inner { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 0.65rem; letter-spacing: 5px;
+  color: var(--cyan); opacity: 0.8;
+  text-transform: uppercase; margin-bottom: 1rem;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  width: 40px; height: 1px; background: var(--cyan); opacity: 0.4;
+}
+
+.hero-title {
+  font-family: var(--ff-head);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 900; color: #fff;
+  line-height: 1.05; margin-bottom: 1rem;
+  text-shadow: 0 0 40px rgba(0,245,255,0.2);
+}
+
+.hero-title .t-cyan  { color: var(--cyan); text-shadow: var(--glow-c); }
+.hero-title .t-gold  { color: var(--gold); text-shadow: var(--glow-g); }
+
+.hero-desc {
+  font-family: var(--ff-head); font-weight: 300;
+  font-size: 1rem; color: var(--white);
+  max-width: 640px; margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+
+.hero-pills {
+  display: flex; flex-wrap: wrap; gap: 0.6rem;
+  justify-content: center; margin-bottom: 2rem;
+}
+
+.pill {
+  background: rgba(0,245,255,0.06);
+  border: 1px solid var(--border);
+  color: var(--cyan);
+  font-family: var(--ff-mono); font-size: 0.62rem;
+  letter-spacing: 2px; padding: 5px 14px;
+  border-radius: 100px; text-transform: uppercase;
+}
+
+.pill.gold  { background: rgba(255,215,0,0.06); border-color: var(--border-gold); color: var(--gold); }
+.pill.green { background: rgba(0,255,136,0.06); border-color: rgba(0,255,136,0.2); color: var(--green); }
+
+/* ══════════════════════════════════════════
+   FILTER NAV
+══════════════════════════════════════════ */
+.filter-nav {
+  background: var(--bg-inner);
+  border-bottom: 1px solid var(--border);
+  padding: 0.8rem 2rem;
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  align-items: center; position: sticky; top: 0; z-index: 100;
+}
+
+.filter-label {
+  font-family: var(--ff-mono); font-size: 0.6rem;
+  letter-spacing: 3px; color: var(--white); margin-right: 0.5rem;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid rgba(0,245,255,0.2);
+  color: var(--white); font-family: var(--ff-mono);
+  font-size: 0.62rem; letter-spacing: 1px;
+  padding: 4px 12px; border-radius: 4px;
+  cursor: pointer; transition: all 0.2s;
+}
+
+.filter-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.filter-btn.active { background: rgba(0,245,255,0.1); border-color: var(--cyan); color: var(--cyan); }
+
+.dl-all-btn {
+  margin-left: auto;
+  background: rgba(255,215,0,0.08);
+  border: 1px solid var(--border-gold);
+  color: var(--gold); font-family: var(--ff-ui);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 1px;
+  padding: 6px 18px; border-radius: 4px;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; gap: 6px;
+}
+
+.dl-all-btn:hover { background: rgba(255,215,0,0.15); box-shadow: var(--glow-g); }
+
+/* ══════════════════════════════════════════
+   MAIN GRID
+══════════════════════════════════════════ */
+.tools-grid {
+  padding: 2.5rem 2rem 4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+  gap: 2rem;
+}
+
+/* ══════════════════════════════════════════
+   CARD WRAPPER
+══════════════════════════════════════════ */
+.card-wrap {
+  position: relative;
+}
+
+.card-wrap.hidden { display: none; }
+
+.tool-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s;
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(16px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+.tool-card:hover {
+  border-color: rgba(0,245,255,0.35);
+  box-shadow: 0 8px 40px rgba(0,245,255,0.08), 0 0 0 1px rgba(0,245,255,0.06);
+  transform: translateY(-2px);
+}
+
+/* ══════════════════════════════════════════
+   CARD HEADER
+══════════════════════════════════════════ */
+.card-head {
+  padding: 1rem 1.3rem;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,245,255,0.02);
+}
+
+.card-num {
+  font-family: var(--ff-mono); font-size: 0.58rem;
+  color: var(--cyan); letter-spacing: 2px;
+  background: rgba(0,245,255,0.08);
+  border: 1px solid rgba(0,245,255,0.2);
+  padding: 2px 8px; border-radius: 3px;
+}
+
+.card-title {
+  font-family: var(--ff-head); font-size: 0.95rem;
+  font-weight: 700; color: var(--white); flex: 1;
+}
+
+.card-icon {
+  color: var(--cyan); font-size: 0.9rem; opacity: 0.7;
+}
+
+/* ══════════════════════════════════════════
+   MOCKUP AREA — THE ACTUAL UI PREVIEW
+══════════════════════════════════════════ */
+.mockup-area {
+  padding: 1.2rem;
+  background: var(--bg-card);
+}
+
+/* ══════════════════════════════════════════
+   CARD FOOTER — DOWNLOAD
+══════════════════════════════════════════ */
+.card-foot {
+  padding: 0.8rem 1.3rem;
+  display: flex; align-items: center; gap: 1rem;
+  border-top: 1px solid var(--border);
+  background: rgba(0,0,0,0.2);
+}
+
+.card-foot-meta {
+  font-family: var(--ff-mono); font-size: 0.6rem;
+  color: var(--white); letter-spacing: 1px; flex: 1;
+}
+
+.btn-download {
+  background: linear-gradient(135deg, rgba(0,245,255,0.15), rgba(0,245,255,0.06));
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-family: var(--ff-ui); font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 1px; padding: 7px 18px;
+  border-radius: 5px; cursor: pointer;
+  transition: all 0.2s; display: flex; align-items: center; gap: 7px;
+  white-space: nowrap;
+}
+
+.btn-download:hover {
+  background: rgba(0,245,255,0.2);
+  box-shadow: var(--glow-c);
+  transform: translateY(-1px);
+}
+
+.btn-download:active { transform: translateY(0); }
+.btn-download:disabled { opacity: 0.4; cursor: wait; }
+
+.btn-download .spinner {
+  width: 12px; height: 12px;
+  border: 2px solid rgba(0,245,255,0.3);
+  border-top-color: var(--cyan);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  display: none;
+}
+
+.btn-download.loading .spinner { display: block; }
+.btn-download.loading .btn-ico { display: none; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ══════════════════════════════════════════
+   SHARED MOCKUP COMPONENTS
+══════════════════════════════════════════ */
+
+/* Panel / Box */
+.mk-panel {
+  background: var(--bg-inner);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.mk-panel:last-child { margin-bottom: 0; }
+
+/* Label */
+.mk-label {
+  font-family: var(--ff-mono); font-size: 0.58rem;
+  letter-spacing: 2.5px; color: var(--cyan); opacity: 0.6;
+  text-transform: uppercase; display: block;
+  margin-bottom: 0.45rem;
+}
+
+.mk-label.gold   { color: var(--gold); }
+.mk-label.green  { color: var(--green); }
+.mk-label.pink   { color: var(--pink); }
+.mk-label.purple { color: var(--purple); }
+
+/* Fake Input */
+.mk-input {
+  background: var(--bg-field);
+  border: 1px solid rgba(0,245,255,0.15);
+  border-radius: 4px; padding: 6px 10px;
+  font-family: var(--ff-mono); font-size: 0.78rem;
+  color: rgba(255,255,255,0.7); width: 100%;
+  display: flex; align-items: center;
+  min-height: 32px; word-break: break-all;
+  line-height: 1.4;
+}
+
+.mk-input.active {
+  border-color: rgba(0,245,255,0.4);
+  box-shadow: inset 0 0 0 1px rgba(0,245,255,0.1);
+}
+
+/* Fake Output */
+.mk-output {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(0,245,255,0.25);
+  border-radius: 4px; padding: 8px 12px;
+  font-family: var(--ff-mono); font-size: 0.75rem;
+  color: var(--cyan); word-break: break-all;
+  min-height: 36px; line-height: 1.5;
+  position: relative;
+}
+
+.mk-output.gold   { color: var(--gold);   border-color: rgba(255,215,0,0.3); }
+.mk-output.green  { color: var(--green);  border-color: rgba(0,255,136,0.3); }
+.mk-output.pink   { color: var(--pink);   border-color: rgba(255,45,120,0.3); }
+.mk-output.purple { color: var(--purple); border-color: rgba(184,74,255,0.3); }
+.mk-output.white  { color: #fff; }
+
+/* Button row */
+.mk-btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 0.5rem 0; }
+
+.mk-btn {
+  background: transparent;
+  border: 1px solid rgba(0,245,255,0.35);
+  color: var(--cyan); font-family: var(--ff-mono);
+  font-size: 0.62rem; letter-spacing: 1px;
+  padding: 4px 12px; border-radius: 3px;
+  cursor: default;
+}
+
+.mk-btn.active { background: rgba(0,245,255,0.15); box-shadow: var(--glow-c); }
+.mk-btn.gold   { border-color: rgba(255,215,0,0.4); color: var(--gold); }
+.mk-btn.gold.active { background: rgba(255,215,0,0.12); }
+.mk-btn.green  { border-color: rgba(0,255,136,0.4); color: var(--green); }
+.mk-btn.pink   { border-color: rgba(255,45,120,0.4); color: var(--pink); }
+
+/* Row split */
+.mk-row { display: flex; gap: 0.6rem; }
+.mk-row > * { flex: 1; }
+
+/* Mini stat */
+.mk-stat { text-align: center; }
+.mk-stat-val {
+  font-family: var(--ff-head); font-size: 1.1rem; font-weight: 800;
+  display: block; line-height: 1;
+}
+.mk-stat-lbl {
+  font-family: var(--ff-mono); font-size: 0.55rem;
+  letter-spacing: 2px; color: var(--dim); display: block; margin-top: 3px;
+}
+
+/* Badge */
+.mk-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--ff-mono); font-size: 0.6rem;
+  padding: 3px 10px; border-radius: 100px; letter-spacing: 1px;
+}
+
+.mk-badge.ok     { background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.35); color: var(--green); }
+.mk-badge.err    { background: rgba(255,45,120,0.1); border: 1px solid rgba(255,45,120,0.35); color: var(--pink); }
+.mk-badge.warn   { background: rgba(255,215,0,0.1); border: 1px solid rgba(255,215,0,0.35); color: var(--gold); }
+.mk-badge.info   { background: rgba(0,245,255,0.1); border: 1px solid rgba(0,245,255,0.35); color: var(--cyan); }
+
+/* Divider */
+.mk-divider {
+  height: 1px; background: var(--border); margin: 0.7rem 0;
+}
+
+/* Progress bar */
+.mk-progress-wrap { background: rgba(255,255,255,0.04); border-radius: 100px; height: 6px; overflow: hidden; margin: 0.4rem 0; }
+.mk-progress-fill { height: 100%; border-radius: 100px; }
+
+/* Table inside mockup */
+.mk-table { width: 100%; font-size: 0.7rem; border-collapse: collapse; }
+.mk-table th {
+  font-family: var(--ff-mono); font-size: 0.55rem;
+  letter-spacing: 2px; color: var(--dim);
+  text-transform: uppercase; padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.mk-table td {
+  padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-family: var(--ff-mono); font-size: 0.68rem;
+  color: rgba(255,255,255,0.65);
+  vertical-align: middle;
+}
+.mk-table td:first-child { color: var(--white); font-weight: 500; }
+.mk-table tr:last-child td { border-bottom: none; }
+
+/* Hex block visualization */
+.hex-blocks { display: flex; flex-wrap: wrap; gap: 3px; }
+.hex-block  { width: 18px; height: 18px; border-radius: 3px; font-size: 0; }
+
+/* Bit cells */
+.bit-cells { display: flex; gap: 4px; }
+.bit-cell {
+  width: 28px; height: 28px; border-radius: 4px;
+  border: 1px solid rgba(0,245,255,0.2);
+  font-family: var(--ff-mono); font-size: 0.7rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; line-height: 1;
+}
+
+.bit-cell.on  { background: rgba(0,245,255,0.15); border-color: rgba(0,245,255,0.4); color: var(--cyan); }
+.bit-cell.off { background: rgba(0,0,0,0.3); color: var(--dimmer); }
+
+.bit-cell .bval { font-size: 0.55rem; color: var(--dimmer); }
+
+/* Algo flow */
+.algo-steps { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+.algo-node {
+  background: var(--bg-inner);
+  border: 1px solid var(--border);
+  border-radius: 5px; padding: 5px 10px;
+  font-family: var(--ff-mono); font-size: 0.62rem;
+  color: var(--cyan); text-align: center; flex-shrink: 0;
+}
+.algo-arrow { color: var(--cyan); opacity: 0.4; font-size: 0.7rem; padding: 0 4px; flex-shrink: 0; }
+
+/* Merkle tree visual */
+.merkle-visual { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.merkle-level  { display: flex; gap: 6px; justify-content: center; }
+.merkle-node {
+  background: var(--bg-inner);
+  border: 1px solid; border-radius: 4px;
+  padding: 3px 8px; font-family: var(--ff-mono);
+  font-size: 0.6rem; text-align: center;
+  white-space: nowrap;
+}
+.merkle-node.root   { border-color: var(--gold); color: var(--gold); background: rgba(255,215,0,0.08); min-width: 110px; }
+.merkle-node.mid    { border-color: rgba(0,245,255,0.5); color: var(--cyan); min-width: 80px; }
+.merkle-node.leaf   { border-color: rgba(0,255,136,0.4); color: var(--green); min-width: 60px; }
+.merkle-line {
+  font-family: var(--ff-mono); font-size: 0.7rem;
+  color: var(--dimmer); display: flex; gap: 6px; justify-content: center;
+}
+
+/* Tabs inside mockup */
+.mk-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 0.7rem; }
+.mk-tab {
+  font-family: var(--ff-mono); font-size: 0.62rem; letter-spacing: 1px;
+  padding: 5px 12px; color: var(--dimmer); cursor: default;
+  border-bottom: 2px solid transparent; transition: all 0.2s; flex-shrink: 0;
+}
+.mk-tab.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+
+/* Live clock style */
+.mk-clock {
+  font-family: var(--ff-mono); font-size: 1.4rem;
+  color: var(--cyan); text-shadow: var(--glow-c);
+  text-align: center; letter-spacing: 3px;
+  padding: 0.5rem;
+}
+
+/* ══════════════════════════════════════════
+   TOAST NOTIFICATION
+══════════════════════════════════════════ */
+#toastArea {
+  position: fixed; bottom: 2rem; right: 2rem;
+  z-index: 10000; display: flex; flex-direction: column; gap: 8px;
+  pointer-events: none;
+}
+
+.toast-msg {
+  background: var(--bg-card); border: 1px solid var(--green);
+  color: var(--green); font-family: var(--ff-mono); font-size: 0.72rem;
+  padding: 8px 16px; border-radius: 5px;
+  box-shadow: 0 4px 20px rgba(0,255,136,0.2);
+  animation: toastIn .25s ease, toastOut .3s ease 2.2s both;
+}
+
+.toast-msg.err { border-color: var(--pink); color: var(--pink); box-shadow: 0 4px 20px rgba(255,45,120,0.2); }
+
+@keyframes toastIn  { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+@keyframes toastOut { to   { opacity:0; transform: translateY(-6px); } }
+
+/* ══════════════════════════════════════════
+   PROGRESS OVERLAY
+══════════════════════════════════════════ */
+#dlOverlay {
+  position: fixed; inset: 0; z-index: 9998;
+  background: rgba(2,8,16,0.85);
+  display: none; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+#dlOverlay.show { display: flex; }
+
+.dl-dialog {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 12px; padding: 2.5rem 3rem;
+  text-align: center; min-width: 320px;
+}
+
+.dl-title {
+  font-family: var(--ff-head); font-size: 1.1rem; font-weight: 700;
+  color: var(--gold); margin-bottom: 1rem;
+}
+
+.dl-bar-wrap { background: rgba(255,255,255,0.06); border-radius: 100px; height: 6px; overflow: hidden; margin: 1rem 0; }
+.dl-bar-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--gold), var(--orange)); transition: width 0.3s; }
+
+.dl-text { font-family: var(--ff-mono); font-size: 0.7rem; color: var(--dim); letter-spacing: 1px; }
+
+/* ══════════════════════════════════════════
+   RESPONSIVENESS
+══════════════════════════════════════════ */
+@media (max-width: 500px) {
+  .tools-grid { grid-template-columns: 1fr; padding: 1rem; }
+  .filter-nav { padding: 0.6rem 1rem; }
+  .dl-all-btn span { display: none; }
+}
+
+@media print {
+  .filter-nav, .card-foot, .site-header, .hero-banner, #toastArea, #dlOverlay { display: none !important; }
+  .tools-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST AREA -->
+<div id="toastArea" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- DOWNLOAD ALL OVERLAY -->
+<div id="dlOverlay" role="dialog" aria-modal="true" aria-labelledby="dlDialogTitle">
+  <div class="dl-dialog">
+    <div class="dl-title" id="dlDialogTitle"><i class="fa fa-download" aria-hidden="true"></i> Export WebP en cours…</div>
+    <div class="dl-bar-wrap" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progression de l'export">
+      <div class="dl-bar-fill" id="dlBarFill" style="width:0%"></div>
+    </div>
+    <div class="dl-text" id="dlText">Préparation…</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     HEADER
+═══════════════════════════════════════ -->
+<header class="site-header" role="banner">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <div>
+      <a href="#main-content" class="header-logo" aria-label="Blockchain Dev Toolkit — MODE 83">⛓ BLOCKCHAIN DEV TOOLKIT</a>
+      <span class="header-sub">MODE 83 · DRAGUIGNAN · FORMATION Développeur blockchain</span>
+    </div>
+    <span class="header-badge" aria-label="Année 2026">PROMO 2026</span>
+  </div>
+</header>
+
+<!-- SKIP LINK ACCESSIBILITY -->
+<a href="#main-content" class="visually-hidden-focusable btn btn-sm position-absolute top-0 start-0 m-2" style="z-index:10001;background:var(--cyan);color:var(--bg);">Aller au contenu principal</a>
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<section class="hero-banner" aria-labelledby="hero-heading">
+  <div class="hero-inner">
+    <p class="hero-eyebrow" aria-hidden="true">Maquettes interactives — Outils Blockchain</p>
+    <h1 class="hero-title" id="hero-heading">
+      9 Maquettes<br>
+      <span class="t-cyan">Prêtes à télécharger</span><br>
+      <span class="t-gold">en format WebP</span>
+    </h1>
+    <p class="hero-desc">Chaque maquette représente fidèlement l'interface de son outil. <br> Téléchargez-les individuellement ou toutes ensemble en haute définition pour vos documents de présentations.</p>
+    <div class="hero-pills" role="list" aria-label="Caractéristiques techniques">
+      <span class="pill" role="listitem">Bootstrap 5.3.0</span>
+      <span class="pill gold" role="listitem">WebP HD · 2× DPI</span>
+      <span class="pill green" role="listitem">Accessibilité 100%</span>
+      <span class="pill" role="listitem">9 Outils</span>
+      <span class="pill gold" role="listitem">Export instantané</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FILTER + DOWNLOAD ALL
+═══════════════════════════════════════ -->
+<nav class="filter-nav" aria-label="Filtrer les outils">
+  <span class="filter-label" aria-hidden="true">FILTRER :</span>
+  <button class="filter-btn active" data-filter="all" aria-pressed="true" aria-label="Afficher tous les outils">TOUS (9)</button>
+  <button class="filter-btn" data-filter="crypto" aria-pressed="false" aria-label="Outils cryptographie">CRYPTO</button>
+  <button class="filter-btn" data-filter="eth" aria-pressed="false" aria-label="Outils Ethereum">ETHEREUM</button>
+  <button class="filter-btn" data-filter="data" aria-pressed="false" aria-label="Outils données">DONNÉES</button>
+
+  <button class="dl-all-btn" id="btnDlAll" aria-label="Télécharger toutes les maquettes en WebP">
+    <i class="fa fa-download" aria-hidden="true"></i>
+    <span>Tout télécharger (WebP)</span>
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     TOOLS GRID
+═══════════════════════════════════════ -->
+<main id="main-content" class="tools-grid" role="main" aria-label="Grille des 9 maquettes outils blockchain">
+
+  <!-- ══════════════════════════
+       OUTIL 1 — HASH GENERATOR
+  ══════════════════════════ -->
+  <article class="card-wrap" data-category="crypto" aria-labelledby="title-tool-1">
+    <div class="tool-card" id="card-1" role="region" aria-label="Maquette Outil 1 — Hash Generator">
+      <div class="card-head" aria-hidden="true">
+        <span class="card-num">OUTIL 01</span>
+        <span class="card-title" id="title-tool-1">Hash Generator</span>
+        <i class="fa fa-hashtag card-icon"></i>
+      </div>
+
+      <div class="mockup-area" id="mockup-1" aria-label="Maquette visuelle du Hash Generator" role="img">
+        <!-- Input -->
+        <div class="mk-panel">
+          <span class="mk-label">Texte / Données à hacher</span>
+          <div class="mk-input active" aria-label="Champ de saisie du texte à hacher">transfer(address,uint256)</div>
+        </div>
+
+        <!-- Algo buttons -->
+        <div class="mk-btn-row" role="group" aria-label="Sélection de l'algorithme">
+          <div class="mk-btn active" aria-label="Algorithme SHA-256 sélectionné">SHA-256</div>
+          <div class="mk-btn" aria-label="Algorithme SHA-512">SHA-512</div>
+          <div class="mk-btn gold active" aria-label="Algorithme Keccak-256 d'Ethereum" style="background:rgba(255,215,0,0.12);">KECCAK-256</div>
+          <div class="mk-btn pink" aria-label="Algorithme MD5">MD5</div>
+        </div>
+
+        <!-- Output -->
+        <div class="mk-panel" style="background:rgba(0,0,0,0.3);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="mk-label gold" style="margin:0">Résultat — Keccak-256</span>
+            <span class="mk-badge info" aria-label="64 caractères, 256 bits">64 chars · 256 bits</span>
+          </div>
+          <div class="mk-output gold" aria-label="Hash Keccak-256 résultat : a9059cbb2ab09eb219583f4a59a5d0623ade346d962bcd4e46b11da047c9049b" style="font-size:0.68rem;letter-spacing:1px;">
+            a9059cbb2ab09eb219583f4a59a5d0623ade346d962bcd4e46b11da047c9049b
+          </div>
+          <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;">
+            <span class="mk-badge ok" aria-label="Sélecteur ABI des 4 premiers octets : 0xa9059cbb">✓ Sélecteur ABI : 0xa9059cbb</span>
+            <span class="mk-badge info" aria-label="Temps de calcul 1.2 millisecondes">⚡ 1.2 ms</span>
+          </div>
+        </div>
+
+        <!-- Hex visualizer -->
+        <div class="mk-panel" style="padding:0.7rem 0.9rem;">
+          <span class="mk-label" style="margin-bottom:6px;">Visualisation colorimétrique</span>
+          <div class="hex-blocks" aria-label="Visualisation colorimétrique du hash en blocs hexadécimaux colorés" role="img">
+            <!-- 32 blocs de couleurs représentant le hash -->
+            <div class="hex-block" style="background:hsl(162,80%,45%);" title="a9"></div>
+            <div class="hex-block" style="background:hsl(5,75%,50%);" title="05"></div>
+            <div class="hex-block" style="background:hsl(152,70%,42%);" title="9c"></div>
+            <div class="hex-block" style="background:hsl(188,65%,55%);" title="bb"></div>
+            <div class="hex-block" style="background:hsl(42,72%,50%);" title="2a"></div>
+            <div class="hex-block" style="background:hsl(176,68%,48%);" title="b0"></div>
+            <div class="hex-block" style="background:hsl(148,74%,42%);" title="9e"></div>
+            <div class="hex-block" style="background:hsl(178,60%,55%);" title="b2"></div>
+            <div class="hex-block" style="background:hsl(196,78%,42%);" title="19"></div>
+            <div class="hex-block" style="background:hsl(83,65%,42%);" title="58"></div>
+            <div class="hex-block" style="background:hsl(51,70%,55%);" title="3f"></div>
+            <div class="hex-block" style="background:hsl(74,68%,46%);" title="4a"></div>
+            <div class="hex-block" style="background:hsl(89,72%,44%);" title="59"></div>
+            <div class="hex-block" style="background:hsl(165,70%,42%);" title="a5"></div>
+            <div class="hex-block" style="background:hsl(13,75%,50%);" title="d0"></div>
+            <div class="hex-block" style="background:hsl(99,68%,42%);" title="62"></div>
+            <div class="hex-block" style="background:hsl(51,72%,50%);" title="3a"></div>
+            <div class="hex-block" style="background:hsl(210,65%,52%);" title="de"></div>
+            <div class="hex-block" style="background:hsl(64,68%,45%);" title="34"></div>
+            <div class="hex-block" style="background:hsl(102,70%,42%);" title="6d"></div>
+            <div class="hex-block" style="background:hsl(150,66%,48%);" title="96"></div>
+            <div class="hex-block" style="background:hsl(43,70%,52%);" title="2b"></div>
+            <div class="hex-block" style="background:hsl(205,72%,48%);" title="cd"></div>
+            <div class="hex-block" style="background:hsl(78,65%,45%);" title="4e"></div>
+            <div class="hex-block" style="background:hsl(70,68%,50%);" title="46"></div>
+            <div class="hex-block" style="background:hsl(177,72%,44%);" title="b1"></div>
+            <div class="hex-block" style="background:hsl(17,70%,50%);" title="1d"></div>
+            <div class="hex-block" style="background:hsl(164,68%,42%);" title="a0"></div>
+            <div class="hex-block" style="background:hsl(71,65%,48%);" title="47"></div>
+            <div class="hex-block" style="background:hsl(202,70%,50%);" title="c9"></div>
+            <div class="hex-block" style="background:hsl(0,68%,46%);" title="00"></div>
+            <div class="hex-block" style="background:hsl(148,72%,44%);" title="4b"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="card-foot-meta" aria-label="Algorithmes SHA-256, SHA-512, Keccak-256, MD5. Résolution 800x560">SHA-256 · SHA-512 · Keccak-256 · MD5 · 800×560px</span>
+        <button class="btn-download" onclick="downloadMockup(1,'hash-generator')" aria-label="Télécharger la maquette Hash Generator en format WebP">
+          <i class="fa fa-download btn-ico" aria-hidden="true"></i>
+          <div class="spinner" aria-hidden="true"></div>
+          WebP
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <!-- ══════════════════════════
+       OUTIL 2 — ETH CONVERTER
+  ══════════════════════════ -->
+  <article class="card-wrap" data-category="eth" aria-labelledby="title-tool-2">
+    <div class="tool-card" id="card-2" role="region" aria-label="Maquette Outil 2 — Convertisseur Wei Gwei ETH">
+      <div class="card-head" aria-hidden="true">
+        <span class="card-num">OUTIL 02</span>
+        <span class="card-title" id="title-tool-2">Convertisseur Wei / Gwei / ETH</span>
+        <i class="fab fa-ethereum card-icon"></i>
+      </div>
+
+      <div class="mockup-area" id="mockup-2" aria-label="Maquette visuelle du convertisseur Wei Gwei ETH" role="img">
+        <!-- 3 fields -->
+        <div class="mk-row">
+          <div class="mk-panel">
+            <span class="mk-label">ETH</span>
+            <div class="mk-input">1</div>
+          </div>
+          <div class="mk-panel">
+            <span class="mk-label">GWEI</span>
+            <div class="mk-input" style="color:var(--cyan);">1 000 000 000</div>
+          </div>
+          <div class="mk-panel">
+            <span class="mk-label">WEI</span>
+            <div class="mk-input" style="font-size:0.65rem;color:var(--dim);">10<sup>18</sup></div>
+          </div>
+        </div>
+
+        <!-- Raccourcis -->
+        <div class="mk-btn-row" role="group" aria-label="Raccourcis de montants courants">
+          <div class="mk-btn active" aria-label="1 ETH">1 ETH</div>
+          <div class="mk-btn" aria-label="0.1 ETH">0.1 ETH</div>
+          <div class="mk-btn" aria-label="0.01 ETH">0.01 ETH</div>
+          <div class="mk-btn gold" aria-label="Personnalisé">CUSTOM</div>
+        </div>
+
+        <!-- Équivalences -->
+        <div class="mk-panel" style="display:flex;gap:0.7rem;text-align:center;">
+          <div style="flex:1;border-right:1px solid var(--border);padding-right:0.5rem;">
+            <span style="font-size:0.65rem;color:var(--dim);font-family:var(--ff-mono);letter-spacing:1px;display:block;margin-bottom:3px;">USD</span>
+            <span style="font-size:1.1rem;font-weight:800;color:var(--green);font-family:var(--ff-head);" aria-label="Valeur en dollar US : 2415 dollars">$2 415</span>
+          </div>
+          <div style="flex:1;border-right:1px solid var(--border);padding-right:0.5rem;">
+            <span style="font-size:0.65rem;color:var(--dim);font-family:var(--ff-mono);letter-spacing:1px;display:block;margin-bottom:3px;">EUR</span>
+            <span style="font-size:1.1rem;font-weight:800;color:var(--gold);font-family:var(--ff-head);" aria-label="Valeur en euro : 2218 euros">€2 218</span>
+          </div>
+          <div style="flex:1;">
+            <span style="font-size:0.65rem;color:var(--dim);font-family:var(--ff-mono);letter-spacing:1px;display:block;margin-bottom:3px;">SATOSHI</span>
+            <span style="font-size:1.1rem;font-weight:800;color:var(--pink);font-family:var(--ff-head);" aria-label="Valeur en satoshi : environ 6.82 millions">≈6.82M</span>
+          </div>
+        </div>
+
+        <!-- Table unités -->
+        <div class="mk-panel" style="padding:0.6rem 0.7rem;">
+          <span class="mk-label" style="margin-bottom:6px;">Table de référence des unités</span>
+          <table class="mk-table" aria-label="Table des unités Ethereum">
+            <thead><tr><th scope="col">Unité</th><th scope="col">Valeur en Wei</th><th scope="col">Alias</th></tr></thead>
+            <tbody>
+              <tr><td>Wei</td><td>1</td><td style="color:var(--dim);">—</td></tr>
+              <tr><td>Gwei</td><td style="color:var(--cyan);">10⁹</td><td style="color:var(--dim);">Shannon</td></tr>
+              <tr><td>Szabo</td><td style="color:var(--cyan);">10¹²</td><td style="color:var(--dim);">µETH</td></tr>
+              <tr><td>Finney</td><td style="color:var(--gold);">10¹⁵</td><td style="color:var(--dim);">mETH</td></tr>
+              <tr><td>Ether</td><td style="color:var(--green);">10¹⁸</td><td style="color:var(--dim);">ETH</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="card-foot-meta" aria-label="Conversion bidirectionnelle en temps réel">Conversion bidirectionnelle · Temps réel · USD/EUR/SAT</span>
+        <button class="btn-download" onclick="downloadMockup(2,'convertisseur-eth')" aria-label="Télécharger la maquette convertisseur Wei Gwei ETH en WebP">
+          <i class="fa fa-download btn-ico" aria-hidden="true"></i>
+          <div class="spinner" aria-hidden="true"></div>
+          WebP
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <!-- ══════════════════════════
+       OUTIL 3 — ADRESSES EVM
+  ══════════════════════════ -->
+  <article class="card-wrap" data-category="eth" aria-labelledby="title-tool-3">
+    <div class="tool-card" id="card-3" role="region" aria-label="Maquette Outil 3 — Validateur d'adresses EVM">
+      <div class="card-head" aria-hidden="true">
+        <span class="card-num">OUTIL 03</span>
+        <span class="card-title" id="title-tool-3">Validateur d'Adresses EVM</span>
+        <i class="fa fa-wallet card-icon"></i>
+      </div>
+
+      <div class="mockup-area" id="mockup-3" aria-label="Maquette visuelle du validateur d'adresses EVM" role="img">
+        <!-- Validateur -->
+        <div class="mk-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="mk-label" style="margin:0;">Adresse Ethereum à valider</span>
+            <span class="mk-badge ok" aria-label="Adresse valide">✓ VALIDE EIP-55</span>
+          </div>
+          <div class="mk-input active" style="font-size:0.68rem;letter-spacing:0.5px;" aria-label="Adresse Ethereum saisie">0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045</div>
+          <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;" aria-label="Informations sur l'adresse">
+            <span class="mk-badge ok" aria-label="Longueur correcte 42 caractères">42 chars</span>
+            <span class="mk-badge ok" aria-label="Format hexadécimal valide">hex valide</span>
+            <span class="mk-badge ok" aria-label="Checksum EIP-55 correct">EIP-55 ✓</span>
+          </div>
+        </div>
+
+        <!-- EIP-55 appliqué -->
+        <div class="mk-panel">
+          <span class="mk-label gold">Checksum EIP-55 appliqué</span>
+          <div class="mk-output gold" style="font-size:0.68rem;" aria-label="Adresse avec checksum EIP-55 : 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045">
+            0x<span style="color:#fff;">d8</span><span style="color:var(--gold);">dA</span><span style="color:#fff;">6</span><span style="color:var(--gold);">BF</span><span style="color:#fff;">26964a</span><span style="color:var(--gold);">F</span><span style="color:#fff;">9</span><span style="color:var(--gold);">D</span><span style="color:#fff;">7e</span><span style="color:var(--gold);">E</span><span style="color:#fff;">d9e03</span><span style="color:var(--gold);">E</span><span style="color:#fff;">53415</span><span style="color:var(--gold);">D</span><span style="color:#fff;">37a</span><span style="color:var(--gold);">A</span><span style="color:#fff;">96045</span>
+          </div>
+        </div>
+
+        <!-- Générateur + Format court -->
+        <div class="mk-row">
+          <div class="mk-panel">
+            <span class="mk-label">Générateur test</span>
+            <div class="mk-input" style="font-size:0.68rem;color:var(--dim);">Quantité : 3</div>
+            <div class="mk-btn-row" style="margin-top:5px;">
+              <div class="mk-btn active" aria-label="Générer des adresses de test">GÉNÉRER</div>
+            </div>
+            <div style="margin-top:6px;display:flex;flex-direction:column;gap:3px;" aria-label="Adresses générées aléatoirement">
+              <div style="font-family:var(--ff-mono);font-size:0.58rem;color:var(--green);" aria-label="Adresse 1">0x3f7A…e2C4</div>
+              <div style="font-family:var(--ff-mono);font-size:0.58rem;color:var(--green);" aria-label="Adresse 2">0x9bD1…f891</div>
+              <div style="font-family:var(--ff-mono);font-size:0.58rem;color:var(--green);" aria-label="Adresse 3">0x1a4E…3b07</div>
+            </div>
+          </div>
+          <div class="mk-panel">
+            <span class="mk-label">Format court</span>
+            <div class="mk-input" style="font-size:0.68rem;color:var(--dim);">0xd8dA…96045</div>
+            <div class="mk-divider"></div>
+            <div class="mk-output" style="font-size:0.85rem;text-align:center;padding:6px 0;" aria-label="Format court : 0xd8dA...96045">0xd8dA<span style="color:var(--dim);">…</span>96045</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="card-foot-meta" aria-label="Validation, EIP-55, générateur et format court">Validation · EIP-55 · Génération · Format court</span>
+        <button class="btn-download" onclick="downloadMockup(3,'adresses-evm')" aria-label="Télécharger la maquette validateur adresses EVM en WebP">
+          <i class="fa fa-download btn-ico" aria-hidden="true"></i>
+          <div class="spinner" aria-hidden="true"></div>
+          WebP
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <!-- ══════════════════════════
+       OUTIL 4 — GAS CALCULATOR
+  ══════════════════════════ -->
+  <article class="card-wrap" data-category="eth" aria-labelledby="title-tool-4">
+    <div class="tool-card" id="card-4" role="region" aria-label="Maquette Outil 4 — Calculateur de Gas">
+      <div class="card-head" aria-hidden="true">
+        <span class="card-num">OUTIL 04</span>
+        <span class="card-title" id="title-tool-4">Calculateur de Gas</span>
+        <i class="fa fa-fire card-icon"></i>
+      </div>
+
+      <div class="mockup-area" id="mockup-4" aria-label="Maquette visuelle du calculateur de gas" role="img">
+        <!-- Slider -->
+        <div class="mk-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span class="mk-label" style="margin:0">Prix du Gas</span>
+            <span style="font-family:var(--ff-mono);font-size:1rem;color:var(--gold);font-weight:700;" aria-label="Prix du gas : 20 Gwei">20 <span style="font-size:0.6rem;color:var(--dim);">GWEI</span></span>
+          </div>
+          <div class="mk-progress-wrap" role="progressbar" aria-valuenow="20" aria-valuemin="1" aria-valuemax="500" aria-label="Prix du gas 20 sur 500 Gwei">
+            <div class="mk-progress-fill" style="width:4%;background:var(--green);"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-family:var(--ff-mono);font-size:0.55rem;color:var(--dimmer);margin-top:3px;">
+            <span>1 LENT</span><span>100 NORMAL</span><span>500 FLASH</span>
+          </div>
+        </div>
+
+        <!-- Type + résultat -->
+        <div class="mk-row">
+          <div class="mk-panel">
+            <span class="mk-label">Type de transaction</span>
+            <div class="mk-input" style="justify-content:space-between;" aria-label="Type de transaction sélectionné : Transfert ETH 21000 gas">
+              <span>Transfert ETH</span>
+              <span style="color:var(--cyan);font-size:0.68rem;">21 000</span>
+            </div>
+          </div>
+          <div class="mk-panel" style="text-align:center;">
+            <span class="mk-label" style="text-align:center">Frais totaux ETH</span>
+            <span style="font-family:var(--ff-head);font-size:1.2rem;font-weight:800;color:var(--green);" aria-label="Frais en ETH : 0.00042">0.00042</span>
+            <span style="display:block;font-family:var(--ff-mono);font-size:0.62rem;color:var(--dim);">ETH</span>
+          </div>
+        </div>
+
+        <!-- Comparatif vitesses -->
+        <div class="mk-panel">
+          <span class="mk-label" style="margin-bottom:7px;">Comparatif de vitesses</span>
+          <div style="display:flex;flex-direction:column;gap:5px;" aria-label="Comparatif des vitesses de transaction">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-family:var(--ff-mono);font-size:0.65rem;width:65px;color:var(--green);" aria-label="Vitesse lente">🐢 Lent</span>
+              <div class="mk-progress-wrap" style="flex:1;margin:0;" role="progressbar" aria-valuenow="14" aria-valuemin="0" aria-valuemax="100" aria-label="14 Gwei">
+                <div class="mk-progress-fill" style="width:14%;background:var(--green);"></div>
+              </div>
+              <span style="font-family:var(--ff-mono);font-size:0.62rem;color:var(--green);width:55px;text-align:right;" aria-label="14 Gwei">14 Gwei</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-family:var(--ff-mono);font-size:0.65rem;width:65px;color:var(--cyan);" aria-label="Vitesse standard">🚶 Std</span>
+              <div class="mk-progress-wrap" style="flex:1;margin:0;" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" aria-label="20 Gwei">
+                <div class="mk-progress-fill" style="width:20%;background:var(--cyan);"></div>
+              </div>
+              <span style="font-family:var(--ff-mono);font-size:0.62rem;color:var(--cyan);width:55px;text-align:right;" aria-label="20 Gwei">20 Gwei</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-family:var(--ff-mono);font-size:0.65rem;width:65px;color:var(--gold);" aria-label="Vitesse rapide">🏃 Rapide</span>
+              <div class="mk-progress-wrap" style="flex:1;margin:0;" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" aria-label="30 Gwei">
+                <div class="mk-progress-fill" style="width:30%;background:var(--gold);"></div>
+              </div>
+              <span style="font-family:var(--ff-mono);font-size:0.62rem;color:var(--gold);width:55px;text-align:right;" aria-label="30 Gwei">30 Gwei</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-family:var(--ff-mono);font-size:0.65rem;width:65px;color:var(--pink);" aria-label="Vitesse flash">⚡ Flash</span>
+              <div class="mk-progress-wrap" style="flex:1;margin:0;" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="60 Gwei">
+                <div class="mk-progress-fill" style="width:60%;background:var(--pink);"></div>
+              </div>
+              <span style="font-family:var(--ff-mono);font-size:0.62rem;color:var(--pink);width:55px;text-align:right;" aria-label="60 Gwei">60 Gwei</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coût USD -->
+        <div class="mk-row">
+          <div class="mk-panel" style="text-align:center;">
+            <span class="mk-label gold" style="text-align:center">USD</span>
+            <span style="font-family:var(--ff-head);font-size:1.1rem;font-weight:800;color:var(--gold);" aria-label="Frais en dollars : 1.01">$1.01</span>
+          </div>
+          <div class="mk-panel" style="text-align:center;">
+            <span class="mk-label" style="text-align:center;color:var(--purple);">PRIX ETH</span>
+            <span style="font-family:var(--ff-head);font-size:1.1rem;font-weight:800;color:var(--purple);" aria-label="Prix de l'Ether : 2400 dollars">$2 400</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="card-foot-meta" aria-label="Slider Gwei, comparatif 4 vitesses, coût USD">Slider · 4 vitesses · 6 types tx · USD</span>
+        <button class="btn-download" onclick="downloadMockup(4,'calculateur-gas')" aria-label="Télécharger la maquette calculateur gas en WebP">
+          <i class="fa fa-download btn-ico" aria-hidden="true"></i>
+          <div class="spinner" aria-hidden="true"></div>
+          WebP
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <!-- ══════════════════════════
+       OUTIL 5 — ENCODAGE
+  ══════════════════════════ -->
+  <article class="card-wrap" data-category="data" aria-labelledby="title-tool-5">
+    <div class="tool-card" id="card-5" role="region" aria-label="Maquette Outil 5 — Encodage Décodage">
+      <div class="card-head" aria-hidden="true">
+        <span class="card-num">OUTIL 05</span>
+        <span class="card-title" id="title-tool-5">Encodage / Décodage</span>
+        <i class="fa fa-code card-icon"></i>
+      </div>
+
+      <div class="mockup-area" id="mockup-5" aria-label="Maquette visuelle de l'outil encodage décodage" role="img">
+        <!-- Tabs -->
+        <div class="mk-tabs" role="tablist" aria-label="Modes d'encodage disponibles">
+          <div class="mk-tab active" role="tab" aria-selected="true" aria-label="Onglet HEX actif">HEX</div>
+          <div class="mk-tab" role="tab" aria-selected="false" aria-label="Onglet BASE64">BASE64</div>
+          <div class="mk-tab" role="tab" aria-selected="false" aria-label="Onglet UTF8">UTF8-HEX</div>
+          <div class="mk-tab" role="tab" aria-selected="false" aria-label="Onglet RLP">RLP</div>
+        </div>
+
+        <!-- Input/Output encode -->
+        <div class="mk-row">
+          <div>
+            <span class="mk-label">Entrée</span>
+            <div class="mk-input active" aria-label="Texte d'entrée : Ethereum">Ethereum</div>
+          </div>
+          <div>
+            <span class="mk-label gold">Sortie encodée HEX</span>
+            <div class="mk-output gold" aria-label="Résultat HEX : 457468657265756d">457468657265756d</div>
+          </div>
+        </div>
+        <div class="mk-btn-row" role="group" aria-label="Actions d'encodage et décodage">
+          <div class="mk-btn active">ENCODER →</div>
+          <div class="mk-btn">← DÉCODER</div>
+        </div>
+
+        <div class="mk-divider"></div>
+
+        <!-- Convertisseur numérique -->
+        <div class="mk-panel">
+          <span class="mk-label" style="margin-bottom:6px;">Convertisseur numérique (DEC/HEX/BIN/OCT)</span>
+          <div class="mk-input" style="margin-bottom:5px;" aria-label="Valeur décimale : 255">255</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;" aria-label="Conversions de 255">
+            <div>
+              <span class="mk-label gold" style="font-size:0.52rem;">HEX</span>
+              <div class="mk-output gold" style="font-size:0.75rem;padding:5px 8px;" aria-label="255 en hexadécimal : 0xFF">0xFF</div>
+            </div>
+            <div>
+              <span class="mk-label green" style="font-size:0.52rem;">BIN</span>
+              <div class="mk-output green" style="font-size:0.75rem;padding:5px 8px;" aria-label="255 en binaire : 11111111">11111111</div>
+            </div>
+            <div>
+              <span class="mk-label pink" style="font-size:0.52rem;">OCT</span>
+              <div class="mk-output pink" style="font-size:0.75rem;padding:5px 8px;" aria-label="255 en octal : 0o377">0o377</div>
+            </div>
+            <div>
+              <span class="mk-label purple" style="font-size:0.52rem;">ASCII</span>
+              <div class="mk-output purple" style="font-size:0.75rem;padding:5px 8px;" aria-label="255 en ASCII : Non-imprimable">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calldata -->
+        <div class="mk-panel" style="background:rgba(0,0,0,0.3);">
+          <span class="mk-label gold" style="margin-bottom:6px;">Calldata ABI-Encoded</span>
+          <div class="mk-output" style="font-size:0.62rem;letter-spacing:0.5px;line-height:1.8;" aria-label="Calldata ABI-Encoded généré : 0xa9059cbb suivi des paramètres paddés">
+            <span style="color:var(--gold);">0xa9059cbb</span><br>
+            <span style="color:var(--cyan);">000000000000000000000000d8da6bf2</span><br>
+            <span style="color:var(--dim);">0000000000000000000000000de0b6b3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="card-foot-meta" aria-label="HEX, BASE64, UTF8, RLP, convertisseur numérique, calldata ABI">HEX · BASE64 · UTF8 · RLP · Num · Calldata</span>
+        <button class="btn-download" onclick="downloadMockup(5,'encodage-decodage')" aria-label="Télécharger la maquette encodage décodage en WebP">
+          <i class="fa fa-download btn-ico" aria-hidden="true"></i>
+          <div class="spinner" aria-hidden="true"></div>
+          WebP
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <!-- ══════════════════════════
+       OUTIL 6 — MERKLE TREE
+  ══════════════════════════ -->
+  <article class="card-wrap" data-category="crypto" aria-labelledby="title-tool-6">
+    <div class="tool-card" id="card-6" role="region" aria-label="Maquette Outil 6 — Merkle Tree Visualiseur">
+      <div class="card-head" aria-hidden="true">
+        <span class="card-num">OUTIL 06</span>
+        <span class="card-title" id="title-tool-6">Merkle Tree Visualiseur</span>
+        <i class="fa fa-project-diagram card-icon"></i>
+      </div>
+
+      <div class="mockup-area" id="mockup-6" aria-label="Maquette visuelle du Merkle Tree visualiseur" role="img">
+        <!-- Leaves input -->
+        <div class="mk-panel">
+          <span class="mk-label">Feuilles de l'arbre (une par ligne)</span>
+          <div class="mk-input active" style="height:60px;align-items:flex-start;font-size:0.72rem;flex-direction:column;gap:1px;" aria-label="Feuilles saisies : alice, bob, charlie, david">
+            <span>alice</span>
+            <span>bob</span>
+            <span>charlie</span>
+            <span>david</span>
+          </div>
+          <div class="mk-btn-row" style="margin-top:5px;" role="group" aria-label="Actions de l'arbre Merkle">
+            <div class="mk-btn active" aria-label="Construire l'arbre Merkle">CONSTRUIRE</div>
+            <div class="mk-btn gold" aria-label="Charger un exemple">EXEMPLE</div>
+          </div>
+        </div>
+
+        <!-- Tree visualization -->
+        <div class="mk-panel" style="padding:0.7rem;" aria-label="Visualisation graphique de l'arbre de Merkle" role="img">
+          <span class="mk-label gold" style="margin-bottom:8px;text-align:center;display:block;">Structure de l'arbre — 4 feuilles</span>
+          <div class="merkle-visual">
+            <!-- Root -->
+            <div class="merkle-level" aria-label="Racine de Merkle">
+              <div class="merkle-node root" aria-label="Racine : 3a8d…f2c1">🌟 ROOT : 3a8d…f2c1</div>
+            </div>
+            <!-- Level 1 -->
+            <div class="merkle-line" aria-hidden="true">
+              <span style="margin-left:30px">╱</span>
+              <span style="margin-right:30px">╲</span>
+            </div>
+            <div class="merkle-level" aria-label="Nœuds intermédiaires">
+              <div class="merkle-node mid" aria-label="Nœud intermédiaire gauche : H(a,b)">H(a,b) : 9c4e…</div>
+              <div class="merkle-node mid" aria-label="Nœud intermédiaire droit : H(c,d)">H(c,d) : 7b2f…</div>
+            </div>
+            <!-- Level 2 lines -->
+            <div class="merkle-line" aria-hidden="true">
+              <span>╱╲</span>
+              <span style="margin:0 20px">·</span>
+              <span>╱╲</span>
+            </div>
+            <!-- Leaves -->
+            <div class="merkle-level" aria-label="Feuilles de l'arbre">
+              <div class="merkle-node leaf" aria-label="Feuille alice">alice</div>
+              <div class="merkle-node leaf" aria-label="Feuille bob">bob</div>
+              <div class="merkle-node leaf" aria-label="Feuille charlie">charlie</div>
+              <div class="merkle-node leaf" aria-label="Feuille david">david</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Root output + vérification -->
+        <div class="mk-row">
+          <div class="mk-panel">
+            <span class="mk-label gold">Merkle Root</span>
+            <div class="mk-output gold" style="font-size:0.65rem;" aria-label="Merkle Root : 3a8df2c1b4e9a7d6...">3a8df2c1b4e9a7d6…</div>
+          </div>
+          <div class="mk-panel">
+            <span class="mk-label green">Vérifier inclusion</span>
+            <div class="mk-input" style="font-size:0.72rem;" aria-label="Chercher charlie dans l'arbre">charlie</div>
+            <div style="margin-top:5px;"><span class="mk-badge ok" aria-label="charlie est dans l'arbre">✓ Présent dans l'arbre</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="card-foot-meta" aria-label="Algorithme Keccak-256, visualisation Canvas, preuve d'inclusion">Keccak-256 · Canvas 2D · Preuve d'inclusion</span>
+        <button class="btn-download" onclick="downloadMockup(6,'merkle-tree')" aria-label="Télécharger la maquette Merkle Tree en WebP">
+          <i class="fa fa-download btn-ico" aria-hidden="true"></i>
+          <div class="spinner" aria-hidden="true"></div>
+          WebP
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <!-- ══════════════════════════
+       OUTIL 7 — ABI ANALYZER
+  ══════════════════════════ -->
+  <article class="card-wrap" data-category="eth" aria-labelledby="title-tool-7">
+    <div class="tool-card" id="card-7" role="region" aria-label="Maquette Outil 7 — ABI Analyzer">
+      <div class="card-head" aria-hidden="true">
+        <span class="card-num">OUTIL 07</span>
+        <span class="card-title" id="title-tool-7">ABI Analyzer</span>
+        <i class="fa fa-file-code card-icon"></i>
+      </div>
+
+      <div class="mockup-area" id="mockup-7" aria-label="Maquette visuelle de l'ABI Analyzer" role="img">
+        <!-- ABI Input -->
+        <div class="mk-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="mk-label" style="margin:0">JSON ABI du contrat</span>
+            <div style="display:flex;gap:4px;">
+              <div class="mk-btn active" style="font-size:0.58rem;padding:2px 8px;" aria-label="Charger ABI ERC-20">ERC-20</div>
+              <div class="mk-btn gold" style="font-size:0.58px;padding:2px 8px;" aria-label="Charger ABI ERC-721">ERC-721</div>
+            </div>
+          </div>
+          <div class="mk-input active" style="height:52px;align-items:flex-start;font-size:0.65rem;flex-direction:column;color:var(--dim);gap:1px;" aria-label="Extrait du JSON ABI ERC-20">
+            <span><span style="color:var(--pink);">[{"type"</span><span style="color:var(--dim);">:</span><span style="color:var(--green);">"function"</span><span>,</span></span>
+            <span><span style="color:var(--pink);">"name"</span><span>:</span><span style="color:var(--gold);">"transfer"</span>,</span>
+            <span><span style="color:var(--pink);">"stateMutability"</span><span>:</span><span style="color:var(--cyan);">"nonpayable"</span>}]</span>
+          </div>
+          <div class="mk-btn-row" style="margin-top:5px;" role="group" aria-label="Actions de l'ABI Analyzer">
+            <div class="mk-btn active" aria-label="Analyser l'ABI">ANALYSER</div>
+          </div>
+        </div>
+
+        <!-- Parsed functions -->
+        <div class="mk-panel" style="padding:0.6rem 0.8rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+            <span class="mk-label" style="margin:0">Résultats parsés</span>
+            <div style="display:flex;gap:5px;" aria-label="Compteurs ABI">
+              <span class="mk-badge ok" aria-label="6 fonctions">6 fonctions</span>
+              <span class="mk-badge info" aria-label="2 événements">2 events</span>
+            </div>
+          </div>
+          <table class="mk-table" aria-label="Tableau des fonctions ERC-20 analysées">
+            <thead><tr><th scope="col">Fonction</th><th scope="col">Mutabilité</th><th scope="col">Params</th></tr></thead>
+            <tbody>
+              <tr>
+                <td style="color:var(--cyan);">transfer()</td>
+                <td><span class="mk-badge warn" style="font-size:0.52rem;padding:1px 6px;" aria-label="Mutabilité nonpayable">nonpayable</span></td>
+                <td style="color:var(--dim);">address, uint256</td>
+              </tr>
+              <tr>
+                <td style="color:var(--cyan);">balanceOf()</td>
+                <td><span class="mk-badge ok" style="font-size:0.52rem;padding:1px 6px;" aria-label="Mutabilité view">view</span></td>
+                <td style="color:var(--dim);">address</td>
+              </tr>
+              <tr>
+                <td style="color:var(--cyan);">approve()</td>
+                <td><span class="mk-badge warn" style="font-size:0.52rem;padding:1px 6px;" aria-label="Mutabilité nonpayable">nonpayable</span></td>
+                <td style="color:var(--dim);">address, uint256</td>
+              </tr>
+              <tr>
+                <td style="color:var(--pink);">Transfer</td>
+                <td><span class="mk-badge info" style="font-size:0.52rem;padding:1px 6px;" aria-label="Type event">event</span></td>
+                <td style="color:var(--dim);">from, to, value</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Selector calculator -->
+        <div class="mk-panel">
+          <span class="mk-label gold" style="margin-bottom:5px;">Calculateur de sélecteur</span>
+          <div class="mk-input" style="font-size:0.72rem;" aria-label="Signature de fonction : transfer(address,uint256)">transfer(address,uint256)</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:8px;">
+            <span style="font-family:var(--ff-mono);font-size:0.6rem;color:var(--dim);">Sélecteur :</span>
+            <div class="mk-output gold" style="font-size:0.78rem;padding:4px 10px;flex:1;" aria-label="Sélecteur de fonction : 0xa9059cbb">0xa9059cbb</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="card-foot-meta" aria-label="Parser JSON, ERC-20 ERC-721 pré-chargés, sélecteur 4 bytes">Parser JSON · ERC-20/721 · Sélecteur 4 bytes</span>
+        <button class="btn-download" onclick="downloadMockup(7,'abi-analyzer')" aria-label="Télécharger la maquette ABI Analyzer en WebP">
+          <i class="fa fa-download btn-ico" aria-hidden="true"></i>
+          <div class="spinner" aria-hidden="true"></div>
+          WebP
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <!-- ══════════════════════════
+       OUTIL 8 — TIMESTAMP UNIX
+  ══════════════════════════ -->
+  <article class="card-wrap" data-category="data" aria-labelledby="title-tool-8">
+    <div class="tool-card" id="card-8" role="region" aria-label="Maquette Outil 8 — Timestamp Unix">
+      <div class="card-head" aria-hidden="true">
+        <span class="card-num">OUTIL 08</span>
+        <span class="card-title" id="title-tool-8">Timestamp Unix</span>
+        <i class="fa fa-clock card-icon"></i>
+      </div>
+
+      <div class="mockup-area" id="mockup-8" aria-label="Maquette visuelle du convertisseur Timestamp Unix" role="img">
+        <!-- Live timestamp -->
+        <div class="mk-panel" style="text-align:center;background:rgba(0,0,0,0.35);">
+          <span class="mk-label" style="text-align:center">Timestamp actuel (mis à jour chaque seconde)</span>
+          <div class="mk-clock" id="liveTs" aria-label="Timestamp Unix actuel en cours" aria-live="polite">1741353600</div>
+          <div style="display:flex;justify-content:center;gap:8px;margin-top:4px;">
+            <div class="mk-btn active" style="font-size:0.6rem;" aria-label="Copier le timestamp">COPIER TS</div>
+          </div>
+        </div>
+
+        <!-- TS → Date -->
+        <div class="mk-row">
+          <div class="mk-panel">
+            <span class="mk-label">Timestamp Unix → Date</span>
+            <div class="mk-input active" aria-label="Timestamp entré : 1438269988">1438269988</div>
+            <div class="mk-btn-row" role="group" aria-label="Convertir le timestamp en date">
+              <div class="mk-btn active" aria-label="Convertir">CONVERTIR</div>
+            </div>
+            <div class="mk-output" style="font-size:0.72rem;margin-top:5px;color:var(--green);" aria-label="Date résultante : 30 juillet 2015 à 03:26:28 UTC">30 juil. 2015 · 03:26:28 UTC</div>
+            <div style="margin-top:4px;"><span class="mk-badge ok" style="font-size:0.55rem;" aria-label="Bloc Genèse d'Ethereum">⛓ Bloc Genèse Ethereum</span></div>
+          </div>
+          <div class="mk-panel">
+            <span class="mk-label gold">Date → Timestamp Unix</span>
+            <div class="mk-input" style="font-size:0.72rem;" aria-label="Date saisie : 01/01/2024 00:00">2024-01-01 00:00</div>
+            <div class="mk-btn-row" role="group" aria-label="Convertir la date en timestamp">
+              <div class="mk-btn gold active" aria-label="Convertir la date">CONVERTIR</div>
+            </div>
+            <div class="mk-output gold" style="font-size:0.82rem;margin-top:5px;" aria-label="Timestamp résultant : 1704067200">1704067200</div>
+          </div>
+        </div>
+
+        <!-- Réf blockchains -->
+        <div class="mk-panel" style="padding:0.6rem 0.8rem;">
+          <span class="mk-label" style="margin-bottom:5px;">Durées blockchain — blocs estimés</span>
+          <table class="mk-table" aria-label="Table de référence des durées par bloc par blockchain">
+            <thead><tr><th scope="col">Chain</th><th scope="col">Tps/bloc</th><th scope="col">Blocs/jour</th></tr></thead>
+            <tbody>
+              <tr><td>Ethereum</td><td style="color:var(--cyan);">~12 s</td><td style="color:var(--dim);">~7 200</td></tr>
+              <tr><td>BNB Chain</td><td style="color:var(--gold);">~3 s</td><td style="color:var(--dim);">~28 800</td></tr>
+              <tr><td>Polygon</td><td style="color:var(--green);">~2 s</td><td style="color:var(--dim);">~43 200</td></tr>
+              <tr><td>Bitcoin</td><td style="color:var(--pink);">~10 min</td><td style="color:var(--dim);">~144</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="card-foot-meta" aria-label="Horloge live, conversion bidirectionnelle, calculateur de blocs">Live · Bidirectionnel · Blocs · Fuseaux</span>
+        <button class="btn-download" onclick="downloadMockup(8,'timestamp-unix')" aria-label="Télécharger la maquette Timestamp Unix en WebP">
+          <i class="fa fa-download btn-ico" aria-hidden="true"></i>
+          <div class="spinner" aria-hidden="true"></div>
+          WebP
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <!-- ══════════════════════════
+       OUTIL 9 — BINAIRE
+  ══════════════════════════ -->
+  <article class="card-wrap" data-category="crypto" aria-labelledby="title-tool-9">
+    <div class="tool-card" id="card-9" role="region" aria-label="Maquette Outil 9 — Opérations Binaires et Bitwise">
+      <div class="card-head" aria-hidden="true">
+        <span class="card-num">OUTIL 09</span>
+        <span class="card-title" id="title-tool-9">Opérations Binaires &amp; Bitwise</span>
+        <i class="fa fa-microchip card-icon"></i>
+      </div>
+
+      <div class="mockup-area" id="mockup-9" aria-label="Maquette visuelle des opérations binaires et bitwise" role="img">
+        <!-- Inputs A/B -->
+        <div class="mk-row">
+          <div class="mk-panel">
+            <span class="mk-label">Valeur A</span>
+            <div class="mk-input active" aria-label="Valeur A : 170">170</div>
+            <div style="font-family:var(--ff-mono);font-size:0.6rem;color:var(--cyan);margin-top:4px;" aria-label="170 en binaire : 10101010">= 10101010</div>
+          </div>
+          <div class="mk-panel">
+            <span class="mk-label gold">Valeur B</span>
+            <div class="mk-input" aria-label="Valeur B : 85">85</div>
+            <div style="font-family:var(--ff-mono);font-size:0.6rem;color:var(--gold);margin-top:4px;" aria-label="85 en binaire : 01010101">= 01010101</div>
+          </div>
+        </div>
+
+        <!-- Résultats -->
+        <div class="mk-panel" style="padding:0.7rem 0.9rem;">
+          <span class="mk-label" style="margin-bottom:7px;">Résultats des opérations</span>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;" aria-label="Résultats des 6 opérations bitwise">
+            <div class="mk-panel" style="padding:5px 7px;margin:0;text-align:center;" aria-label="AND : 0">
+              <span class="mk-label" style="font-size:0.52rem;text-align:center;">AND &amp;</span>
+              <span style="font-size:0.95rem;font-weight:800;color:var(--pink);">0</span>
+            </div>
+            <div class="mk-panel" style="padding:5px 7px;margin:0;text-align:center;" aria-label="OR : 255">
+              <span class="mk-label gold" style="font-size:0.52rem;text-align:center;">OR |</span>
+              <span style="font-size:0.95rem;font-weight:800;color:var(--gold);">255</span>
+            </div>
+            <div class="mk-panel" style="padding:5px 7px;margin:0;text-align:center;" aria-label="XOR : 255">
+              <span class="mk-label green" style="font-size:0.52rem;text-align:center;">XOR ^</span>
+              <span style="font-size:0.95rem;font-weight:800;color:var(--green);">255</span>
+            </div>
+            <div class="mk-panel" style="padding:5px 7px;margin:0;text-align:center;" aria-label="NOT de A : 85">
+              <span class="mk-label pink" style="font-size:0.52rem;text-align:center;">NOT ~A</span>
+              <span style="font-size:0.95rem;font-weight:800;color:var(--pink);">85</span>
+            </div>
+            <div class="mk-panel" style="padding:5px 7px;margin:0;text-align:center;" aria-label="Left Shift de A : 340">
+              <span class="mk-label purple" style="font-size:0.52rem;text-align:center;">A&lt;&lt;1</span>
+              <span style="font-size:0.95rem;font-weight:800;color:var(--purple);">340</span>
+            </div>
+            <div class="mk-panel" style="padding:5px 7px;margin:0;text-align:center;" aria-label="Right Shift de A : 85">
+              <span class="mk-label" style="font-size:0.52rem;text-align:center;">A&gt;&gt;1</span>
+              <span style="font-size:0.95rem;font-weight:800;color:var(--cyan);">85</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bit visualizer -->
+        <div class="mk-panel">
+          <span class="mk-label" style="margin-bottom:7px;">Visualiseur 8-bit — Valeur : <span style="color:var(--gold);">170</span></span>
+          <div class="bit-cells" aria-label="Représentation sur 8 bits de la valeur 170 : 10101010" role="img">
+            <div class="bit-cell on" aria-label="Bit 128 actif"><span>1</span><span class="bval">128</span></div>
+            <div class="bit-cell off" aria-label="Bit 64 inactif"><span>0</span><span class="bval">64</span></div>
+            <div class="bit-cell on" aria-label="Bit 32 actif"><span>1</span><span class="bval">32</span></div>
+            <div class="bit-cell off" aria-label="Bit 16 inactif"><span>0</span><span class="bval">16</span></div>
+            <div class="bit-cell on" aria-label="Bit 8 actif"><span>1</span><span class="bval">8</span></div>
+            <div class="bit-cell off" aria-label="Bit 4 inactif"><span>0</span><span class="bval">4</span></div>
+            <div class="bit-cell on" aria-label="Bit 2 actif"><span>1</span><span class="bval">2</span></div>
+            <div class="bit-cell off" aria-label="Bit 1 inactif"><span>0</span><span class="bval">1</span></div>
+          </div>
+          <div style="margin-top:6px;font-family:var(--ff-mono);font-size:0.6rem;color:var(--dim);" aria-label="Somme : 128 + 32 + 8 + 2 = 170">128 + 32 + 8 + 2 = <span style="color:var(--gold);">170</span> · Poids Hamming : <span style="color:var(--cyan);">4 bits</span></div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="card-foot-meta" aria-label="AND OR XOR NOT Shifts, visualiseur 8 bits, types Solidity">AND · OR · XOR · NOT · Shifts · 8-bit · Solidity</span>
+        <button class="btn-download" onclick="downloadMockup(9,'operations-binaires')" aria-label="Télécharger la maquette opérations binaires en WebP">
+          <i class="fa fa-download btn-ico" aria-hidden="true"></i>
+          <div class="spinner" aria-hidden="true"></div>
+          WebP
+        </button>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<!-- FOOTER -->
+<footer style="background:var(--bg-card);border-top:1px solid var(--border);padding:1.5rem 2rem;text-align:center;" role="contentinfo">
+  <p style="font-family:var(--ff-mono);font-size:0.65rem;color:var(--dimmer);letter-spacing:2px;margin:0;">
+    MODE 83 · DRAGUIGNAN · FORMATION DWWM / REMN · 2025–2026 · JEAN-CLAUDE LUGO, FORMATEUR
+  </p>
+  <p style="font-family:var(--ff-mono);font-size:0.58rem;color:rgba(255,255,255,0.1);letter-spacing:1px;margin:0.4rem 0 0;">
+    HTML5 · CSS3 · BOOTSTRAP 5.3.0 · JAVASCRIPT · HTML2CANVAS · WEBP
+  </p>
+</footer>
+
+<!-- ═══════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+<script>
+'use strict';
+
+/* ── LIVE TIMESTAMP ── */
+function updateClock() {
+  const el = document.getElementById('liveTs');
+  if (el) {
+    const ts = Math.floor(Date.now() / 1000);
+    el.textContent = ts;
+    el.setAttribute('aria-label', 'Timestamp Unix actuel : ' + ts);
+  }
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+/* ── FILTER ── */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    this.classList.add('active');
+    this.setAttribute('aria-pressed', 'true');
+
+    const filter = this.dataset.filter;
+    document.querySelectorAll('.card-wrap').forEach(card => {
+      if (filter === 'all' || card.dataset.category === filter) {
+        card.classList.remove('hidden');
+        card.removeAttribute('aria-hidden');
+      } else {
+        card.classList.add('hidden');
+        card.setAttribute('aria-hidden', 'true');
+      }
+    });
+  });
+});
+
+/* ── TOAST ── */
+function showToast(msg, type = 'ok') {
+  const area = document.getElementById('toastArea');
+  const d = document.createElement('div');
+  d.className = 'toast-msg' + (type === 'err' ? ' err' : '');
+  d.textContent = msg;
+  area.appendChild(d);
+  setTimeout(() => d.remove(), 2600);
+}
+
+/* ── CORE DOWNLOAD FUNCTION ── */
+async function downloadMockup(id, name) {
+  const mockupEl = document.getElementById('mockup-' + id);
+  const cardEl   = document.getElementById('card-' + id);
+  const btn = cardEl.querySelector('.btn-download');
+
+  if (!mockupEl) { showToast('Élément introuvable', 'err'); return; }
+
+  // Disable button, show spinner
+  btn.disabled = true;
+  btn.classList.add('loading');
+  btn.setAttribute('aria-label', 'Export en cours…');
+
+  try {
+    // Capture with html2canvas at 2× DPI for HiDPI/Retina
+    const canvas = await html2canvas(cardEl, {
+      scale: 2,
+      backgroundColor: '#060e1e',
+      useCORS: true,
+      allowTaint: false,
+      logging: false,
+      imageTimeout: 4000,
+      onclone: (doc) => {
+        // Ensure fonts loaded in clone
+        const style = doc.createElement('style');
+        style.textContent = '@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700;800;900&display=swap");';
+        doc.head.appendChild(style);
+      }
+    });
+
+    // Convert to WebP blob
+    canvas.toBlob(blob => {
+      if (!blob) { showToast('Erreur conversion WebP', 'err'); return; }
+
+      // Create download link
+      const url  = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href     = url;
+      link.download = 'mode83-blockchain-toolkit-' + name + '.webp';
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      // Cleanup
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+      showToast('✓ ' + name + '.webp téléchargé !');
+    }, 'image/webp', 0.95);
+
+  } catch(err) {
+    console.error('Download error:', err);
+    showToast('Erreur export : ' + err.message, 'err');
+  } finally {
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.classList.remove('loading');
+      btn.setAttribute('aria-label', 'Télécharger en WebP');
+    }, 1200);
+  }
+}
+
+/* ── DOWNLOAD ALL ── */
+document.getElementById('btnDlAll').addEventListener('click', async () => {
+  const overlay = document.getElementById('dlOverlay');
+  const fill    = document.getElementById('dlBarFill');
+  const text    = document.getElementById('dlText');
+  const ariaBar = overlay.querySelector('[role="progressbar"]');
+
+  const ids = [1,2,3,4,5,6,7,8,9];
+  const names = [
+    'hash-generator','convertisseur-eth','adresses-evm',
+    'calculateur-gas','encodage-decodage','merkle-tree',
+    'abi-analyzer','timestamp-unix','operations-binaires'
+  ];
+
+  overlay.classList.add('show');
+  overlay.setAttribute('aria-hidden', 'false');
+
+  for (let i = 0; i < ids.length; i++) {
+    const pct = Math.round(((i) / ids.length) * 100);
+    fill.style.width = pct + '%';
+    ariaBar.setAttribute('aria-valuenow', pct);
+    text.textContent = `Export ${i+1}/9 — outil-${String(ids[i]).padStart(2,'0')}-${names[i]}…`;
+
+    try {
+      const cardEl = document.getElementById('card-' + ids[i]);
+      const canvas = await html2canvas(cardEl, {
+        scale: 2,
+        backgroundColor: '#060e1e',
+        useCORS: true,
+        allowTaint: false,
+        logging: false,
+      });
+
+      await new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+          if (!blob) { reject(new Error('Blob null')); return; }
+          const url  = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href     = url;
+          link.download = 'mode83-blockchain-toolkit-outil' + String(ids[i]).padStart(2,'0') + '-' + names[i] + '.webp';
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => { URL.revokeObjectURL(url); resolve(); }, 600);
+        }, 'image/webp', 0.95);
+      });
+
+      // Small delay between downloads to avoid browser throttling
+      await new Promise(r => setTimeout(r, 500));
+
+    } catch(e) {
+      console.warn('Failed to export tool', ids[i], e);
+    }
+  }
+
+  fill.style.width = '100%';
+  ariaBar.setAttribute('aria-valuenow', 100);
+  text.textContent = '✓ Export complet — 9 fichiers WebP téléchargés !';
+
+  setTimeout(() => {
+    overlay.classList.remove('show');
+    overlay.setAttribute('aria-hidden', 'true');
+    showToast('✓ 9 maquettes exportées en WebP !');
+  }, 1500);
+});
+
+/* ── KEYBOARD NAVIGATION ── */
+document.querySelectorAll('.btn-download').forEach(btn => {
+  btn.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      btn.click();
+    }
+  });
+});
+
+/* ── ANIMATION STAGGER on load ── */
+document.querySelectorAll('.card-wrap').forEach((card, i) => {
+  card.querySelector('.tool-card').style.animationDelay = (i * 0.07) + 's';
+});
+
+/* ── ANNOUNCE DOWNLOAD COMPLETION to screen readers ── */
+const srAnnounce = document.createElement('div');
+srAnnounce.setAttribute('role', 'status');
+srAnnounce.setAttribute('aria-live', 'assertive');
+srAnnounce.className = 'visually-hidden';
+document.body.appendChild(srAnnounce);
+</script>
+</body>
+</html>
